@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ВПР 6 класс — тренажёр по грамматике</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #24324a;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.13) 0%, transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.12) 0%, transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.08) 0%, transparent 35%);
+      pointer-events: none;
+    }
+    .floating-icon {
+      position: fixed;
+      font-size: 2rem;
+      opacity: 0.18;
+      animation: float 18s infinite linear;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.18; }
+      90% { opacity: 0.18; }
+      100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+    }
+    .container { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .panel {
+      background: rgba(255,255,255,0.96);
+      border-radius: 26px;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.16);
+      backdrop-filter: blur(8px);
+    }
+    header {
+      padding: 32px 22px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .badge {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .badge.pink { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .progress-wrap {
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+    .progress-container {
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 20px;
+      overflow: hidden;
+      height: 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #00b894 0%, #00cec9 100%);
+      transition: width 0.45s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .progress-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 1.8s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .hidden { display: none !important; }
+    .section {
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .variant-btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      transition: 0.25s ease;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: white;
+      color: #667eea;
+      box-shadow: inset 0 0 0 3px #667eea;
+      font-size: 0.96rem;
+    }
+    .variant-btn.active, .variant-btn:hover {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(102,126,234,0.28);
+      transform: translateY(-2px);
+    }
+    h2 {
+      color: #667eea;
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .instruction-box {
+      background: linear-gradient(135deg, #eaf3ff 0%, #d7e7ff 100%);
+      border-left: 5px solid #4c8bf5;
+      padding: 18px;
+      border-radius: 16px;
+      color: #2d466e;
+      margin-bottom: 18px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .grammar-text {
+      background: linear-gradient(135deg, #f8f9fb 0%, #eef1f6 100%);
+      border-left: 6px solid #667eea;
+      padding: 26px;
+      border-radius: 20px;
+      line-height: 2.35;
+      font-size: 1.2rem;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.05);
+    }
+    .grammar-text h3 {
+      color: #5a68d8;
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+    .gap-select {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 3px solid #667eea;
+      margin: 0 4px;
+      transition: 0.25s ease;
+      vertical-align: middle;
+    }
+    .gap-select select {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: #26344f;
+      max-width: 150px;
+    }
+    .gap-select.correct { background: #dff7ea; border-color: #00b894; }
+    .gap-select.incorrect { background: #ffe3e6; border-color: #e65c78; }
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .action-btn {
+      border: none;
+      padding: 15px 24px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+    }
+    .action-btn:hover { transform: translateY(-2px); }
+    .check { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); }
+    .reset { background: linear-gradient(135deg, #95a3bf 0%, #7e8aa8 100%); }
+    .show { background: linear-gradient(135deg, #ffb84d 0%, #f76d6d 100%); }
+    .feedback {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.success { background: #dff7ea; color: #136b4f; border: 2px solid #00b894; }
+    .feedback.warn { background: #fff0d9; color: #8b5c00; border: 2px solid #ffb84d; }
+    .feedback.error { background: #ffe3e6; color: #8f2441; border: 2px solid #e65c78; }
+    .explanation-box {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff7d6 0%, #ffe9ac 100%);
+      border-left: 6px solid #ffb84d;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-item {
+      background: rgba(255,255,255,0.88);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      line-height: 1.55;
+      font-weight: 600;
+    }
+    .results-screen {
+      display: none;
+      padding: 36px 22px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+      margin-bottom: 18px;
+    }
+    .results-screen.show { display: block; }
+    .results-screen .score {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin: 10px 0;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .results-screen .trophy {
+      font-size: 5rem;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 700px) {
+      body { padding: 14px; }
+      h1 { font-size: 1.8rem; }
+      .grammar-text { padding: 18px; line-height: 2.1; font-size: 1.08rem; }
+      .gap-select select { max-width: 110px; font-size: 0.92rem; }
+      .action-btn { width: 100%; justify-content: center; }
+      .btn-row { flex-direction: column; }
+      .selector, .section, header { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-icon" style="left:10%; animation-delay:0s;">📚</div>
+  <div class="floating-icon" style="left:24%; animation-delay:3s;">✏️</div>
+  <div class="floating-icon" style="left:39%; animation-delay:6s;">🇬🇧</div>
+  <div class="floating-icon" style="left:56%; animation-delay:9s;">📝</div>
+  <div class="floating-icon" style="left:72%; animation-delay:12s;">🎓</div>
+  <div class="floating-icon" style="left:88%; animation-delay:15s;">⭐</div>
+
+  <div class="container">
+    <header class="panel">
+      <h1>🎓 ВПР 6 класс — тренажёр</h1>
+      <div class="badge-row">
+        <div class="badge pink">10 вариантов грамматики</div>
+      </div>
+    </header>
+
+    <div id="grammarArea">
+      <div class="progress-wrap">
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="selector panel" id="grammarSelector"></div>
+
+      <div class="results-screen panel" id="resultsScreen">
+        <div class="trophy">🏆</div>
+        <h2 style="color:#fff; margin-bottom:8px;">Отличная работа!</h2>
+        <div class="score" id="finalScore">0/6</div>
+        <div id="resultMessage" style="font-size:1.12rem; font-weight:800;">Ты справился(ась) с вариантом!</div>
+      </div>
+
+      <section class="section panel" id="grammarSection">
+        <h2>📝 Грамматический тренажёр</h2>
+        <div class="instruction-box">
+          Прочитай текст и вставь вместо каждого пропуска <strong>A–F</strong> нужную грамматическую форму, выбрав её из трёх предложенных вариантов.
+        </div>
+        <div class="grammar-text" id="grammarText"></div>
+        <div class="btn-row">
+          <button class="action-btn check" onclick="checkAnswers()">✓ Проверить</button>
+          <button class="action-btn reset" onclick="resetAnswers()">↺ Сбросить</button>
+          <button class="action-btn show" onclick="showAnswers()">👁 Показать ответы</button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="explanation-box" id="explanations"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"grammar": [{"id": 1, "title": "My hometown", "text": "I live in a small town. My hometown A_____ quiet and peaceful. It is not very B_____, but it has everything we need. There is a market in the town centre where we buy fresh fruits and vegetables. Every morning, the market is busy with people. There C_____ also a few shops, a post office, and a nice park. The park is D_____ favourite place. I often E_____ there to play or have a walk with my friends. It has green grass, tall trees, and colourful flowers. F_____ the summer, children play football and fly kites in the park.", "options": {"A": ["am", "is", "are"], "B": ["biggest", "bigger", "big"], "C": ["are", "is", "was"], "D": ["mine", "my", "me"], "E": ["went", "will go", "go"], "F": ["in", "on", "at"]}, "answers": {"A": "2", "B": "3", "C": "1", "D": "2", "E": "3", "F": "1"}, "explanations": {"A": "My hometown — это 3 лицо, ед. число, поэтому is.", "B": "После not very нужна обычная форма прилагательного: big.", "C": "Правильная конструкция: There are also a few shops.", "D": "Перед favourite place нужно притяжательное местоимение: my.", "E": "I often ... — это регулярное действие, нужен Present Simple: go.", "F": "С временами года обычно употребляется in: in the summer."}}, {"id": 2, "title": "My day at school", "text": "I wake up early A_____ the morning. My mum makes breakfast and I eat quickly. Then, I put on my school uniform. It is a white shirt and grey trousers. I B_____ my bag with my books, my lunch, and a bottle of water. I leave the house and walk C_____ school. Sometimes, I D_____ my friends on the way. We talk about E_____ homework and the games we played yesterday. The school is not very far, so I arrive on time. My favourite subject is Science. Today, we learn about plants and how they F_____. It is very interesting. I also like Maths and English. During the break, I play football with my friends. We have so much fun.", "options": {"A": ["in", "on", "at"], "B": ["packing", "will pack", "pack"], "C": ["on", "to", "for"], "D": ["meet", "met", "have met"], "E": ["ours", "us", "our"], "F": ["is growing", "grow", "grows"]}, "answers": {"A": "1", "B": "3", "C": "2", "D": "1", "E": "3", "F": "2"}, "explanations": {"A": "Устойчивое выражение: in the morning.", "B": "Описание обычного дня — Present Simple: pack.", "C": "walk to school — устойчивое сочетание.", "D": "Sometimes + регулярное действие → meet.", "E": "Перед homework нужно притяжательное местоимение: our.", "F": "После they нужен глагол без -s: they grow."}}, {"id": 3, "title": "I want to be a vet", "text": "I am Sarah, and I want to A_____ a vet. It is my dream job. I love animals very much. I have a dog, a cat, and a rabbit at home. Every day, I B_____ with them and take care of C_____. I want to help all animals. To be a vet, I need to study hard. I must D_____ to university. At university, I will learn about animal health, medicine, and surgery. It will take E_____ years, but I am ready. I will work hard to make my dream come true. Being a vet is not easy. Sometimes animals are very sick, and sometimes they are hurt. But when they get better, it makes me very happy. I want to help animals feel F_____.", "options": {"A": ["am", "was", "be"], "B": ["am playing", "will play", "play"], "C": ["them", "they", "their"], "D": ["to go", "go", "went"], "E": ["many", "much", "any"], "F": ["best", "worse", "better"]}, "answers": {"A": "3", "B": "3", "C": "1", "D": "2", "E": "1", "F": "3"}, "explanations": {"A": "want to + глагол в начальной форме: be.", "B": "Every day → Present Simple: play.", "C": "После take care of нужен объект: them.", "D": "После must идёт глагол без to: go.", "E": "Years — исчисляемое множественное число, поэтому many.", "F": "После get better логично feel better."}}, {"id": 4, "title": "Everyday school lunch in America", "text": "Every day in elementary school in America A_____ at 9.20 a.m. Children have classes till 3.15 p.m. B_____ 12 o'clock children have lunch. Many boys and girls bring their lunch from home. But C_____ of them go for lunch to a school cafeteria. Mrs. Bradley prepares school lunches almost every weekday for D_____ two children. Sometimes she gives the children money and they eat in the school cafeteria. But usually the children E_____ to take a lunch from home. This morning Mrs. Bradley is making peanut butter and cheese sandwiches. She puts two bottles of apple juice for the children to drink. She is going to F_____ the sandwiches, some cherry tomatoes and two bananas in their lunchboxes. The lunchbox is easy for the children to carry to school.", "options": {"A": ["begins", "is beginning", "begin"], "B": ["On", "At", "In"], "C": ["no", "any", "some"], "D": ["her", "hers", "she"], "E": ["prefers", "prefer", "will prefer"], "F": ["put", "putting", "puts"]}, "answers": {"A": "1", "B": "2", "C": "3", "D": "1", "E": "2", "F": "1"}, "explanations": {"A": "Every day + school ... begins — 3 лицо, ед. число.", "B": "At 12 o'clock — с часами употребляется at.", "C": "Некоторые из них — some of them.", "D": "Перед two children нужно her.", "E": "The children — множественное число, значит prefer.", "F": "be going to + глагол в начальной форме: put."}}, {"id": 5, "title": "Sport in Britain", "text": "Skiing is not very popular in Britain, as there is not A_____ snow there. Basketball and volleyball B_____ not very popular in Britain, but C_____ people play rugby. The British play cricket and netball. Cricket is a typically British sport. There are two teams of eleven players. Matches D_____ from one to five days. Netball is similar to basketball. There E_____ seven players (usually girls) in each team. They throw the ball through the net at the top of three-meter post. F_____ winter boys play football or rugby, while girls play netball or hockey. In some schools boys and girls play tennis.", "options": {"A": ["much", "many", "few"], "B": ["was", "are", "is"], "C": ["many", "much", "little"], "D": ["lasts", "last", "lasting"], "E": ["am", "is", "are"], "F": ["In", "At", "On"]}, "answers": {"A": "1", "B": "2", "C": "1", "D": "2", "E": "3", "F": "1"}, "explanations": {"A": "Snow — неисчисляемое, поэтому much.", "B": "Basketball and volleyball — множественное число: are.", "C": "People — исчисляемое множественное число: many.", "D": "Matches — множественное число, значит last.", "E": "Правильная конструкция: There are seven players.", "F": "С временами года употребляется in: in winter."}}, {"id": 6, "title": "Harrods", "text": "Mark and Spencer A_____ a large clothes and food supermarket. Boots is another large shop that B_____ records, radio and hi-fi (video TV sets) and is also a chemist. Harrods is a department store. It is a tourist attraction in London, like Buckingham Palace or the Tower C_____ London. There can D_____ about 50,000 customers a day. It opened E_____ 1849. Harrods serves rich people. It has 230 departments, among F_____ 16 food halls and 34 for fashion, a library, a bank, a kennel for customers' dogs.", "options": {"A": ["is", "are", "am"], "B": ["sell", "sells", "to sell"], "C": ["off", "of", "from"], "D": ["be", "is", "to be"], "E": ["at", "on", "in"], "F": ["them", "they", "their"]}, "answers": {"A": "1", "B": "2", "C": "2", "D": "1", "E": "3", "F": "1"}, "explanations": {"A": "Mark and Spencer здесь название магазина, как одно целое → is.", "B": "that sells — 3 лицо, ед. число.", "C": "Tower of London — устойчивое название.", "D": "После can идёт be.", "E": "С годом употребляется in: in 1849.", "F": "После among нужен объект: among them."}}, {"id": 7, "title": "William Shakespeare", "text": "William Shakespeare, the A_____ English writer of drama, was born B_____ 1564 in Stratford-on-Avon. We don't know everything about Shakespeare's early life. But we know that he studied at the Grammar School in Stratford, and that he C_____ interested in the theatre when he was still a boy. In 1586 Shakespeare went to London, where he worked in the theatre for some years before he began to write D_____ own plays. Shakespeare soon became well-known in London literary circles. Every play that he E_____ was good news to the people of the capital. Queen Elizabeth I liked Shakespeare's plays, and the actors were often invited to play before the Queen and later before the King James - a great honor in F_____ days. By the end of the 16th century Shakespeare and his friends built their own theatre – the famous Globe Theatre.", "options": {"A": ["greater", "great", "greatest"], "B": ["at", "in", "on"], "C": ["becomes", "become", "became"], "D": ["his", "he", "him"], "E": ["wrote", "writed", "to write"], "F": ["this", "those", "that"]}, "answers": {"A": "3", "B": "2", "C": "3", "D": "1", "E": "1", "F": "2"}, "explanations": {"A": "Нужна превосходная степень: the greatest.", "B": "С годом употребляется in.", "C": "Прошедшее время: became.", "D": "Перед own plays нужно притяжательное his.", "E": "Правильная форма Past Simple от write — wrote.", "F": "В значении 'в те дни' — those days."}}, {"id": 8, "title": "Kate's family", "text": "My name is Kate. My family is a typical Russian family. There are four of A_____. I have got a mother. Her name is Ann. She is a teacher. She is very kind. B_____ hobbies are singing and shopping. My mother is fond of reading detective C_____. My father's name is Peter. He is a driver. He is clever and sporty. My father is fond of fishing. My brother Nick is small. He is only four. He likes D_____ with his toys. Tomorrow it will be my mother's birthday. My brother and I E_____ shopping together with our father. We are going to buy our mum a birthday present. It will be a nice scarf. She would like to have a white one. And we shall buy flowers for F_____, too.", "options": {"A": ["we", "us", "ours"], "B": ["His", "Her", "Their"], "C": ["stories", "storys", "storyes"], "D": ["play", "playing", "plays"], "E": ["went", "go", "will go"], "F": ["her", "she", "hers"]}, "answers": {"A": "2", "B": "2", "C": "1", "D": "2", "E": "3", "F": "1"}, "explanations": {"A": "После four of нужен объект: us.", "B": "Речь о маме, значит her hobbies.", "C": "Правильное множественное число: stories.", "D": "like + V-ing: likes playing.", "E": "Tomorrow → будущее время: will go.", "F": "После for нужен объект: her."}}, {"id": 9, "title": "Little Andy", "text": "Little A_____ mother is not at home, she is at work. Andy is hungry. He wants to have B_____ nice things for lunch. He opens the fridge and sees two bananas and some grapes. He C_____ like grapes, but he likes bananas very much, so he takes D_____. He sees a bottle of Coca Cola. \"Oh, good!\" he thinks. In the cupboard there is a jar of apricot jam. \"That's my favourite\", says Andy. He eats the jam, two bananas and E_____ the Coca Cola. When his mother comes home, she sees Andy on the sofa. The little boy is not well. \"Oh, Andy\", his mother says, \"Coca-Cola and jam are not good for F_____. You should eat healthy food.\"", "options": {"A": ["Andy's", "Andy", "Andys'"], "B": ["a", "some", "any"], "C": ["don't", "doesn't", "isn't"], "D": ["them", "they", "their"], "E": ["drinks", "drink", "drank"], "F": ["you", "him", "it"]}, "answers": {"A": "1", "B": "2", "C": "2", "D": "1", "E": "1", "F": "1"}, "explanations": {"A": "Нужно притяжательное: Andy's mother.", "B": "В утвердительном предложении с things подходит some.", "C": "He — 3 лицо, ед. число: doesn't like.", "D": "После takes нужен объект: them.", "E": "He eats the jam, two bananas and drinks the Coca Cola — здесь нужна форма Present Simple: drinks.", "F": "Устойчивое выражение: good for you."}}, {"id": 10, "title": "South America", "text": "South America is famous for A_____ wild animals. There are B_____ kinds. We saw some of them. We drove to the jungle in the north of Brazil. We were really lucky. We walked very quietly and we C_____ a jaguar. It is a kind of South American cheetah. It was beautiful and very fast. I D_____ really scared. I think Jaguars like eating hedgehogs! Then we went by boat up the Amazon river in the east of Brazil. It is the E_____ river in South America. We saw alligators there. They were three metres long, fast and have big teeth! They are like crocodiles. We didn't stay there long. We didn't know. Maybe alligators like F_____ hedgehogs too! In Brazil we took a helicopter to the desert. There we met an unusual animal: an armadillo. Armadillos aren't very big but they are very strong. They have got a 'house' on their backs like a tortoise. Armadillos don't eat hedgehogs - they eat insects!", "options": {"A": ["it's", "it", "its"], "B": ["any", "many", "much"], "C": ["see", "seed", "saw"], "D": ["was", "were", "will be"], "E": ["biggest", "big", "bigger"], "F": ["ate", "eating", "eat"]}, "answers": {"A": "3", "B": "2", "C": "3", "D": "1", "E": "1", "F": "2"}, "explanations": {"A": "Перед wild animals нужно притяжательное its.", "B": "Kinds — множественное число: many kinds.", "C": "Прошедшее время от see — saw.", "D": "I was scared — прошедшее время.", "E": "Нужна превосходная степень: the biggest.", "F": "like + V-ing: like eating."}}]};
+
+    let currentGrammar = 1;
+
+    function renderGrammarSelector() {
+      const box = document.getElementById('grammarSelector');
+      box.innerHTML = '';
+      DATA.grammar.forEach(v => {
+        const btn = document.createElement('button');
+        btn.className = 'variant-btn' + (v.id === currentGrammar ? ' active' : '');
+        btn.textContent = 'Вариант ' + v.id;
+        btn.onclick = () => {
+          currentGrammar = v.id;
+          renderGrammarSelector();
+          loadGrammar(v.id);
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function createGapSelect(variantId, gap, options) {
+      const opts = options.map((txt, idx) => `<option value="${idx+1}">${idx+1}) ${txt}</option>`).join('');
+      return `<span class="gap-select"><select id="g${variantId}${gap}"><option value="">${gap}: выбери</option>${opts}</select></span>`;
+    }
+
+    function loadGrammar(id) {
+      const variant = DATA.grammar.find(v => v.id === id);
+      const gaps = ['A','B','C','D','E','F'];
+      let text = variant.text;
+      gaps.forEach(gap => {
+        text = text.replace(gap + '_____', createGapSelect(id, gap, variant.options[gap]));
+      });
+      document.getElementById('grammarText').innerHTML = `<h3>📖 ${variant.title}</h3>` + text;
+      document.getElementById('feedback').className = 'feedback';
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('explanations').className = 'explanation-box';
+      document.getElementById('explanations').innerHTML = '';
+      document.getElementById('resultsScreen').classList.remove('show');
+      document.getElementById('grammarSection').classList.remove('hidden');
+      setProgress(0);
+    }
+
+    function setProgress(val) {
+      document.getElementById('progressBar').style.width = val + '%';
+    }
+
+    function checkAnswers() {
+      const variant = DATA.grammar.find(v => v.id === currentGrammar);
+      const gaps = ['A','B','C','D','E','F'];
+      let correct = 0;
+      let anyAnswered = false;
+      let explanations = '<strong>💡 Объяснения:</strong>';
+      gaps.forEach(gap => {
+        const sel = document.getElementById(`g${currentGrammar}${gap}`);
+        const wrap = sel.parentElement;
+        wrap.classList.remove('correct','incorrect');
+        const val = sel.value;
+        if (val) anyAnswered = true;
+        if (val === variant.answers[gap]) {
+          wrap.classList.add('correct');
+          correct++;
+        } else if (val) {
+          wrap.classList.add('incorrect');
+          explanations += `<div class="explanation-item"><strong>${gap}.</strong> Правильный ответ: <em>${variant.options[gap][Number(variant.answers[gap])-1]}</em>.<br>${variant.explanations[gap]}</div>`;
+        }
+      });
+      const fb = document.getElementById('feedback');
+      if (!anyAnswered) {
+        fb.textContent = 'Сначала выбери ответы.';
+        fb.className = 'feedback show error';
+        return;
+      }
+      const percent = Math.round(correct / 6 * 100);
+      setProgress(percent);
+
+      if (correct === 6) {
+        fb.textContent = '✅ Всё верно! Молодец!';
+        fb.className = 'feedback show success';
+        document.getElementById('finalScore').textContent = '6/6';
+        document.getElementById('resultMessage').textContent = ['Прекрасный результат!','Так держать!','Отличная работа!'][Math.floor(Math.random()*3)];
+        setTimeout(() => {
+          document.getElementById('resultsScreen').classList.add('show');
+        }, 500);
+      } else if (correct >= 4) {
+        fb.textContent = `👍 Правильно ${correct} из 6. Уже хорошо — посмотри объяснения.`;
+        fb.className = 'feedback show warn';
+        document.getElementById('explanations').innerHTML = explanations;
+        document.getElementById('explanations').className = 'explanation-box show';
+      } else {
+        fb.textContent = `💡 Правильно ${correct} из 6. Повтори правило и попробуй ещё раз.`;
+        fb.className = 'feedback show error';
+        document.getElementById('explanations').innerHTML = explanations;
+        document.getElementById('explanations').className = 'explanation-box show';
+      }
+    }
+
+    function resetAnswers() {
+      ['A','B','C','D','E','F'].forEach(gap => {
+        const sel = document.getElementById(`g${currentGrammar}${gap}`);
+        if (sel) {
+          sel.value = '';
+          sel.parentElement.classList.remove('correct','incorrect');
+        }
+      });
+      document.getElementById('feedback').className = 'feedback';
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('explanations').className = 'explanation-box';
+      document.getElementById('explanations').innerHTML = '';
+      document.getElementById('resultsScreen').classList.remove('show');
+      setProgress(0);
+    }
+
+    function showAnswers() {
+      const variant = DATA.grammar.find(v => v.id === currentGrammar);
+      ['A','B','C','D','E','F'].forEach(gap => {
+        const sel = document.getElementById(`g${currentGrammar}${gap}`);
+        if (sel) {
+          sel.value = variant.answers[gap];
+          sel.parentElement.classList.remove('incorrect');
+          sel.parentElement.classList.add('correct');
+        }
+      });
+      setProgress(100);
+      const fb = document.getElementById('feedback');
+      fb.textContent = '👁 Правильные ответы показаны.';
+      fb.className = 'feedback show success';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrammarSelector();
+      loadGrammar(currentGrammar);
+    });
+  </script>
+</body>
+</html>
